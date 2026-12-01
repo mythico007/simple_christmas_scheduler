@@ -16,6 +16,11 @@ The config-entry version (`ConfigFlow.VERSION`) and storage format version
 (`STORAGE_VERSION`) are independent. Increase them only when their respective
 data formats change and a migration is needed.
 
+## 2.0.2
+
+- Added the `helpers` integration category and config-entry-only setup schema.
+- Added a screenshot of the Lovelace card to the documentation.
+
 ## 2.0.1
 
 - Added the Apache License 2.0 and documented AI-tool assistance in the README.

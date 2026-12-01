@@ -17,6 +17,16 @@ Die Konfigurationseintragsversion (`ConfigFlow.VERSION`) und die
 Speicherformat-Version (`STORAGE_VERSION`) sind unabhängig davon. Sie werden
 nur bei Änderungen des jeweiligen Datenformats samt Migration erhöht.
 
+## 2.0.2
+
+- Kategorie `helpers` und Schema für die ausschließliche Einrichtung über
+  Konfigurationseinträge ergänzt.
+- Screenshot der Lovelace-Karte in die Dokumentation aufgenommen.
+
+## 2.0.1
+
+- Apache License 2.0 hinzugefügt und AI-tool assistance in der README dokumentiert.
+
 ## 2.0.0
 
 - Die Integrations-Domain und der Installationsordner heißen nun
