@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Christmas Scheduler",
+        "title": "Simple Christmas Scheduler",
         "description": "Create a central scheduler for seasonal lighting.",
         "data": {
           "name": "Name"
@@ -10,7 +10,7 @@
       }
     },
     "abort": {
-      "single_instance_allowed": "Only one Christmas Scheduler instance is supported."
+      "single_instance_allowed": "Only one Simple Christmas Scheduler instance is supported."
     }
   },
   "options": {

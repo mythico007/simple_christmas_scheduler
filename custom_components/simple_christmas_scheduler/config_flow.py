@@ -1,4 +1,4 @@
-"""Config and options flows for Christmas Scheduler."""
+"""Config and options flows for Simple Christmas Scheduler."""
 
 from __future__ import annotations
 
@@ -171,7 +171,7 @@ class ChristmasSchedulerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="user",
             data_schema=probatio.Schema(
-                {probatio.Required("name", default="Christmas Scheduler"): str}
+                {probatio.Required("name", default="Simple Christmas Scheduler"): str}
             ),
         )
 

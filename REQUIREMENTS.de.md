@@ -1,4 +1,4 @@
-# Voraussetzungen
+# Voraussetzungen für Simple Christmas Scheduler
 
 ## Integration
 

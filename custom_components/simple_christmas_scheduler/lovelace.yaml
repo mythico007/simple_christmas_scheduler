@@ -4,7 +4,7 @@ cards:
     content: |
       ## Weihnachtsbeleuchtung
       Zentrale Übersicht deiner saisonalen Beleuchtung.
-      Geräte und Zeitpläne verwaltest du unter **Einstellungen → Geräte & Dienste → Christmas Scheduler → Optionen**.
+      Geräte und Zeitpläne verwaltest du unter **Einstellungen → Geräte & Dienste → Simple Christmas Scheduler → Optionen**.
       Die Schalterliste wird automatisch befüllt. Dafür muss die Lovelace-Karte **Auto-Entities** installiert sein.
       Geräteschalter stehen direkt unter ihrem Gruppenschalter und folgen dessen Raumzuordnung.
       Unter jedem Schalter steht jedes Zeitfenster in einer eigenen Zeile für Ein → Aus. 🌅 bedeutet Sonnenaufgang, 🌇 Sonnenuntergang.

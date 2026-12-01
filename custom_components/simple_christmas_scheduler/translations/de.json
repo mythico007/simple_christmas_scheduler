@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Weihnachtszeitplaner",
+        "title": "Simple Christmas Scheduler",
         "description": "Erstellt einen zentralen Zeitplan für die Weihnachtsbeleuchtung.",
         "data": {
           "name": "Name"
@@ -10,7 +10,7 @@
       }
     },
     "abort": {
-      "single_instance_allowed": "Es kann nur eine Instanz des Weihnachtszeitplaners eingerichtet werden."
+      "single_instance_allowed": "Es kann nur eine Instanz von Simple Christmas Scheduler eingerichtet werden."
     }
   },
   "options": {

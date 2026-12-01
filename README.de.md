@@ -1,4 +1,4 @@
-# Christmas Scheduler
+# Simple Christmas Scheduler
 
 Eine Home-Assistant-Integration zum Planen saisonaler Beleuchtung. Sie
 unterstützt einzelne Geräte und Gerätegruppen, mehrere benannte Zeitfenster,
@@ -7,10 +7,10 @@ feste Uhrzeiten und Sonnenaufgang/-untergang mit optionalem Versatz.
 ## Installation mit HACS
 
 1. Öffne in Home Assistant **HACS → Integrationen**.
-2. Suche nach **Christmas Scheduler** und installiere die Integration.
+2. Suche nach **Simple Christmas Scheduler** und installiere die Integration.
 3. Starte Home Assistant neu.
 4. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und
-   wähle **Christmas Scheduler**.
+   wähle **Simple Christmas Scheduler**.
 
 Falls das Repository noch nicht im HACS-Standardverzeichnis verfügbar ist,
 füge die GitHub-Repository-URL in HACS über **⋮ → Benutzerdefinierte

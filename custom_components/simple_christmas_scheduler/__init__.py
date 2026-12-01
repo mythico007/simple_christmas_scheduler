@@ -1,4 +1,4 @@
-"""Christmas Scheduler integration."""
+"""Simple Christmas Scheduler integration."""
 
 from __future__ import annotations
 

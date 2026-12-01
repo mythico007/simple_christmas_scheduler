@@ -1,4 +1,4 @@
-# Requirements
+# Simple Christmas Scheduler — Requirements
 
 ## Integration
 

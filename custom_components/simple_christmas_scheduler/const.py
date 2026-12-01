@@ -1,4 +1,4 @@
-"""Constants for Christmas Scheduler."""
+"""Constants for Simple Christmas Scheduler."""
 
 from __future__ import annotations
 

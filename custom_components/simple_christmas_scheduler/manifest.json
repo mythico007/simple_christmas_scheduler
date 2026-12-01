@@ -1,6 +1,6 @@
 {
   "domain": "simple_christmas_scheduler",
-  "name": "Christmas Scheduler",
+  "name": "Simple Christmas Scheduler",
   "after_dependencies": ["sun"],
   "codeowners": ["@mythico007"],
   "config_flow": true,

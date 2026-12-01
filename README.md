@@ -1,4 +1,4 @@
-# Christmas Scheduler
+# Simple Christmas Scheduler
 
 A Home Assistant custom integration for scheduling seasonal lighting. Create
 individual or group schedules with multiple named time windows, fixed times,
@@ -21,9 +21,9 @@ custom repository:
 1. In Home Assistant, open **HACS → Integrations → ⋮ → Custom repositories**.
 2. Enter `https://github.com/mythico007/simple_christmas_scheduler`.
 3. Select **Integration** as the category and add the repository.
-4. Install **Christmas Scheduler** and restart Home Assistant.
+4. Install **Simple Christmas Scheduler** and restart Home Assistant.
 5. Go to **Settings → Devices & services → Add integration** and select
-   **Christmas Scheduler**.
+   **Simple Christmas Scheduler**.
 
 ## Migrating from version 1.x
 

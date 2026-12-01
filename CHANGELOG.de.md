@@ -1,4 +1,4 @@
-# Versionshistorie
+# Versionshistorie — Simple Christmas Scheduler
 
 Die Integrationsversion steht in
 `custom_components\simple_christmas_scheduler\manifest.json` und folgt

@@ -1,4 +1,4 @@
-# Changelog
+# Simple Christmas Scheduler — Changelog
 
 The integration version is defined in
 `custom_components/simple_christmas_scheduler/manifest.json` and follows
