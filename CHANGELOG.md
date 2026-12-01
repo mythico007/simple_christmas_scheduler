@@ -1,7 +1,7 @@
 # Versionshistorie
 
 Die Integrationsversion steht in
-`custom_components\christmas_scheduler\manifest.json` und folgt
+`custom_components\simple_christmas_scheduler\manifest.json` und folgt
 dem Schema **MAJOR.MINOR.PATCH**:
 
 - **MAJOR:** inkompatible Änderungen.
@@ -16,6 +16,15 @@ Nach dem Austausch der Dateien muss Home Assistant neu gestartet werden.
 Die Konfigurationseintragsversion (`ConfigFlow.VERSION`) und die
 Speicherformat-Version (`STORAGE_VERSION`) sind unabhängig davon. Sie werden
 nur bei Änderungen des jeweiligen Datenformats samt Migration erhöht.
+
+## 2.0.0
+
+- Die Integrations-Domain und der Installationsordner heißen nun
+  `simple_christmas_scheduler`. Bestehende Installationen müssen den alten
+  Integrations-Eintrag entfernen und die neue Integration erneut hinzufügen.
+- Gespeicherte Zeitpläne bleiben durch die unveränderte Storage-ID erhalten.
+  Entity-IDs erhalten den neuen Domain-Präfix; manuell konfigurierte Verweise
+  müssen gegebenenfalls angepasst werden.
 
 ## 1.7.0
 

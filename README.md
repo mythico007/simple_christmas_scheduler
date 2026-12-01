@@ -25,8 +25,20 @@ Uhrzeiten oder Sonnenereignissen schalten. Die Integration benötigt keine
 zusätzlichen Python-Pakete; für Sonnenereignisse wird die Home-Assistant-
 Integration **Sun** benötigt.
 
+## Migration von 1.x
+
+Version 2.0 verwendet die neue Integrations-Domain
+`simple_christmas_scheduler`. Erstelle vor dem Wechsel ein Home-Assistant-
+Backup, entferne den bisherigen Integrations-Eintrag und installiere die
+Integration mit dem neuen Ordner `custom_components/simple_christmas_scheduler`
+erneut. Entferne den alten Ordner `custom_components/christmas_scheduler`, falls
+er nach dem Wechsel noch vorhanden ist. Danach kannst du die Integration wie
+zuvor hinzufügen. Die Zeitpläne bleiben im bisherigen Speicher erhalten. Durch
+den Domain-Wechsel ändern sich Entity-IDs; manuell konfigurierte Dashboards und
+Automationen müssen gegebenenfalls angepasst werden.
+
 Eine optionale Dashboard-Karte liegt unter
-[`custom_components/christmas_scheduler/lovelace.yaml`](custom_components/christmas_scheduler/lovelace.yaml).
+[`custom_components/simple_christmas_scheduler/lovelace.yaml`](custom_components/simple_christmas_scheduler/lovelace.yaml).
 Kopiere ihren Inhalt in ein Lovelace-Dashboard. Die Karte verwendet
 **Auto-Entities**, das separat über HACS im Bereich **Frontend** installiert
 werden muss.

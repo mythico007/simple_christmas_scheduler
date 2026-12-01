@@ -37,7 +37,7 @@ def switch_module(monkeypatch):
     registry.async_get = lambda hass: object()
     registry.async_entries_for_config_entry = lambda registry, entry_id: []
 
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "entity_cleanup", "switch"):
         full_name = f"scheduler_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")
@@ -106,7 +106,7 @@ def test_group_switch_represents_and_updates_all_members(switch_module):
             if entity_id == "light.two" else None
         )),
         data={
-            "christmas_scheduler": {
+            "simple_christmas_scheduler": {
                 "entry": {"storage": storage, "coordinator": coordinator}
             }
         },
@@ -148,7 +148,7 @@ def test_setup_reconciles_old_switches_before_adding_current_ones(switch_module,
     )
     storage = SimpleNamespace(get_devices=lambda: [member])
     hass = SimpleNamespace(data={
-        "christmas_scheduler": {"entry": {"storage": storage, "coordinator": None}}
+        "simple_christmas_scheduler": {"entry": {"storage": storage, "coordinator": None}}
     })
     cleanup = Mock()
     monkeypatch.setattr(switch_module, "remove_orphaned_schedule_switches", cleanup)

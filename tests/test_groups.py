@@ -32,7 +32,7 @@ def group_modules(monkeypatch):
 
     sys.modules["homeassistant.core"].HomeAssistant = object
     sys.modules["homeassistant.helpers.storage"].Store = Store
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "storage", "conflicts"):
         full_name = f"scheduler_groups_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")
@@ -73,6 +73,11 @@ def test_group_persists_edits_and_detaches_independently(group_modules):
         assert storage.get_schedule("light.one") is not None
 
     asyncio.run(run())
+
+
+def test_domain_rename_keeps_existing_storage_key(group_modules):
+    assert group_modules.const.DOMAIN == "simple_christmas_scheduler"
+    assert group_modules.const.STORAGE_KEY == "christmas_scheduler"
 
 
 def test_legacy_and_multiple_individual_schedules_keep_distinct_ids(group_modules):

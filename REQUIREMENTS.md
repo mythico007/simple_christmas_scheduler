@@ -5,7 +5,7 @@
 - Eine laufende Home-Assistant-Instanz mit Zugriff auf das Verzeichnis
   `custom_components`.
 - Die Integrationsdateien müssen unter
-  `custom_components/christmas_scheduler` liegen. Bei Installation über HACS
+  `custom_components/simple_christmas_scheduler` liegen. Bei Installation über HACS
   wird dieser Pfad automatisch verwendet. Home Assistant nach der Installation
   oder einem Update neu starten.
 - Es sind keine zusätzlichen Python-Pakete erforderlich. Die Integration
@@ -18,7 +18,7 @@
 ## Lovelace-Dashboard
 
 - Für die mitgelieferte
-  `custom_components/christmas_scheduler/lovelace.yaml` wird die
+  `custom_components/simple_christmas_scheduler/lovelace.yaml` wird die
   Lovelace-Karte **Auto-Entities** benötigt. Sie kann über HACS im Bereich
   **Frontend** installiert werden; die Dashboard-Ressource muss anschließend
   verfügbar sein.

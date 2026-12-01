@@ -32,7 +32,7 @@ def select_module(monkeypatch):
 
     sys.modules["homeassistant.components.select"].SelectEntity = SelectEntity
     sys.modules["homeassistant.helpers.restore_state"].RestoreEntity = RestoreEntity
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "select"):
         full_name = f"preview_select_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")

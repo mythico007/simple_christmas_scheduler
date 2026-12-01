@@ -107,7 +107,7 @@ def scheduler(monkeypatch):
 
     sys.modules["homeassistant.helpers.sun"].get_astral_event_next = next_sun_event
 
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "preview", "coordinator"):
         full_name = f"scheduler_timer_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")

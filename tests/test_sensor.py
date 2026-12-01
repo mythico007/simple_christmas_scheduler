@@ -45,7 +45,7 @@ def sensor_module(monkeypatch):
     sys.modules["homeassistant.core"].HomeAssistant = object
     sys.modules["homeassistant.helpers.entity_platform"].AddEntitiesCallback = object
 
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "sensor"):
         full_name = f"scheduler_sensor_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")
@@ -58,7 +58,7 @@ def sensor_module(monkeypatch):
 def test_setup_registers_sensor_entities_matching_lovelace(sensor_module):
     coordinator = SimpleNamespace(data=None)
     hass = SimpleNamespace(
-        data={"christmas_scheduler": {"entry": {"coordinator": coordinator}}}
+        data={"simple_christmas_scheduler": {"entry": {"coordinator": coordinator}}}
     )
     entities = []
     asyncio.run(
@@ -66,11 +66,11 @@ def test_setup_registers_sensor_entities_matching_lovelace(sensor_module):
             hass, SimpleNamespace(entry_id="entry"), entities.extend
         )
     )
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     dashboard = yaml.safe_load((root / "lovelace.yaml").read_text(encoding="utf-8"))
     expected_ids = {card["entity"] for card in dashboard["cards"][1]["cards"]}
 
-    expected_ids.add("sensor.christmas_scheduler_schedule_preview")
+    expected_ids.add("sensor.simple_christmas_scheduler_schedule_preview")
     assert {entity.entity_id for entity in entities} == expected_ids
     assert all(isinstance(entity, sensor_module.SensorEntity) for entity in entities)
 
@@ -95,7 +95,7 @@ def test_sensor_values_remain_available(sensor_module):
 
 
 def test_preview_entities_have_translations_and_dashboard_references():
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for language in ("de", "en"):
         translations = json.loads(
             (root / "translations" / f"{language}.json").read_text(encoding="utf-8")
@@ -104,5 +104,5 @@ def test_preview_entities_have_translations_and_dashboard_references():
         period = translations["entity"]["select"]["preview_period"]
         assert set(period["state"]) == {"next", "week"}
     card = (root / "lovelace.yaml").read_text(encoding="utf-8")
-    assert "select.christmas_scheduler_preview_period" in card
-    assert "sensor.christmas_scheduler_schedule_preview" in card
+    assert "select.simple_christmas_scheduler_preview_period" in card
+    assert "sensor.simple_christmas_scheduler_schedule_preview" in card

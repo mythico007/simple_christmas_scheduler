@@ -115,7 +115,7 @@ class ScheduleSwitch(SwitchEntity):
         )
         if self._schedule_id == entity_id and not group_id:
             self._attr_entity_id = (
-                f"switch.christmas_scheduler_{entity_id.replace('.', '_')}_schedule"
+                f"switch.simple_christmas_scheduler_{entity_id.replace('.', '_')}_schedule"
             )
         self._attr_translation_key = (
             "group_member_schedule" if group_member

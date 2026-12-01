@@ -5,9 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Final
 
-DOMAIN: Final = "christmas_scheduler"
+DOMAIN: Final = "simple_christmas_scheduler"
 STORAGE_VERSION: Final = 5
-STORAGE_KEY: Final = DOMAIN
+# Keep the persisted key stable so schedules survive the integration-domain rename.
+STORAGE_KEY: Final = "christmas_scheduler"
 
 CONF_CHRISTMAS_MODE_ENTITY: Final = "christmas_mode_entity"
 CONF_CHRISTMAS_MODE_ENABLED: Final = "christmas_mode_enabled"

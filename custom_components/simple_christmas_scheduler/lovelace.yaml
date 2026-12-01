@@ -18,21 +18,21 @@ cards:
     square: false
     cards:
       - type: tile
-        entity: sensor.christmas_scheduler_next_event
+        entity: sensor.simple_christmas_scheduler_next_event
       - type: tile
-        entity: sensor.christmas_scheduler_active_devices
+        entity: sensor.simple_christmas_scheduler_active_devices
       - type: tile
-        entity: sensor.christmas_scheduler_last_action
+        entity: sensor.simple_christmas_scheduler_last_action
 
   - type: entities
     title: Zeitplanvorschau
     entities:
-      - entity: select.christmas_scheduler_preview_period
+      - entity: select.simple_christmas_scheduler_preview_period
 
   - type: markdown
     content: |
-      {% set period = states('select.christmas_scheduler_preview_period') %}
-      {% set events = state_attr('sensor.christmas_scheduler_schedule_preview',
+      {% set period = states('select.simple_christmas_scheduler_preview_period') %}
+      {% set events = state_attr('sensor.simple_christmas_scheduler_schedule_preview',
                                  'week' if period == 'week' else 'next') or [] %}
       {% if events %}
       {% for event in events %}
@@ -52,7 +52,7 @@ cards:
       show_header_toggle: false
     filter:
       template: |
-        {% set scheduler_entities = integration_entities('christmas_scheduler') %}
+        {% set scheduler_entities = integration_entities('simple_christmas_scheduler') %}
         {% set result = namespace(items=[], assigned=[]) %}
         {% set mode_switches = namespace(items=[]) %}
         {% for entity_id in scheduler_entities %}

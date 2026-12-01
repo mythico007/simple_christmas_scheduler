@@ -11,7 +11,7 @@ def render_rows(integration_entities, areas, area_entities, names, attributes):
     path = (
         Path(__file__).resolve().parents[1]
         / "custom_components"
-        / "christmas_scheduler"
+        / "simple_christmas_scheduler"
         / "lovelace.yaml"
     )
     dashboard = yaml.safe_load(path.read_text(encoding="utf-8"))

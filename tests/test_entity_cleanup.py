@@ -23,7 +23,7 @@ def cleanup(monkeypatch):
     registry_module.async_entries_for_config_entry = lambda registry, entry_id: [
         entry for entry in registry.entries.values() if entry.config_entry_id == entry_id
     ]
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "entity_cleanup"):
         full_name = f"scheduler_cleanup_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")
@@ -50,7 +50,7 @@ class Registry:
         self.entries.pop(entity_id)
 
 
-def entry(entity_id, unique_id, *, platform="christmas_scheduler", config_entry_id="entry"):
+def entry(entity_id, unique_id, *, platform="simple_christmas_scheduler", config_entry_id="entry"):
     return SimpleNamespace(
         entity_id=entity_id, domain=entity_id.split(".")[0], unique_id=unique_id,
         platform=platform, config_entry_id=config_entry_id,
@@ -62,12 +62,12 @@ def test_removing_schedule_uses_unique_id_not_user_changed_entity_id(cleanup):
         entry("switch.renamed", "light.one_schedule"),
         entry("switch.other", "light.two_schedule"),
         entry("light.one", "physical", platform="hue"),
-        entry("sensor.christmas_scheduler_next_event", "next_event"),
+        entry("sensor.simple_christmas_scheduler_next_event", "next_event"),
     ])
     hass = SimpleNamespace(registry=registry)
     cleanup.remove_schedule_switch(hass, "entry", "light.one")
     assert set(registry.entries) == {
-        "switch.other", "light.one", "sensor.christmas_scheduler_next_event"
+        "switch.other", "light.one", "sensor.simple_christmas_scheduler_next_event"
     }
 
 

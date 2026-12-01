@@ -74,7 +74,7 @@ def flow_module(monkeypatch):
     sys.modules["homeassistant.helpers.entity_registry"].async_get = lambda hass: SimpleNamespace(
         async_get_entity_id=lambda *args: None,
     )
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     for name in ("const", "conflicts", "entity_cleanup", "config_flow"):
         full_name = f"scheduler_flow_test.{name}"
         spec = importlib.util.spec_from_file_location(full_name, root / f"{name}.py")
@@ -216,7 +216,7 @@ def test_editing_preserves_hidden_fields(flow_module, input_values, expected):
         update_device=update_device,
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._editing_entity = device.entity_id
     flow.async_create_entry = lambda **kwargs: kwargs
@@ -249,7 +249,7 @@ def test_saving_changes_options_so_home_assistant_reloads(flow_module, operation
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
     flow.hass = SimpleNamespace(
-        data={"christmas_scheduler": {"entry": {"storage": storage}}}
+        data={"simple_christmas_scheduler": {"entry": {"storage": storage}}}
     )
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._editing_entity = "light.window"
@@ -288,7 +288,7 @@ def test_removing_schedule_cleans_only_its_switch(flow_module, monkeypatch, kind
         detach_from_group=AsyncMock(return_value=True),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._editing_group = "group"
     flow.async_create_entry = lambda **kwargs: kwargs
@@ -326,7 +326,7 @@ def test_failed_schedule_deletion_does_not_remove_switch(flow_module, monkeypatc
     device = flow_module.DeviceConfig(name="Garden", entity_id="light.one")
     storage = SimpleNamespace(get_devices=lambda: [device], remove_device=AsyncMock(return_value=False))
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_abort = lambda **kwargs: kwargs
     cleanup = Mock()
@@ -355,7 +355,7 @@ def test_group_creation_checks_each_device_and_requires_sun_confirmation(
     )
     storage = SimpleNamespace(get_devices=lambda: [existing], add_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -398,7 +398,7 @@ def test_group_edit_updates_all_members_through_storage(flow_module):
     ]
     storage = SimpleNamespace(get_devices=lambda: members, update_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._editing_group = "group"
     flow.async_create_entry = lambda **kwargs: kwargs
@@ -416,7 +416,7 @@ def test_sun_warning_declined_does_not_save(flow_module):
     existing = flow_module.DeviceConfig(name="Old", entity_id="light.one")
     storage = SimpleNamespace(get_devices=lambda: [existing], add_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -446,7 +446,7 @@ def test_room_selection_includes_inherited_and_overridden_area(flow_module):
         )
 
     direct = [entry("light.direct", "room"), entry("switch.scheduler", "room",
-                                                    platform="christmas_scheduler")]
+                                                    platform="simple_christmas_scheduler")]
     inherited = [
         entry("switch.inherited"), entry("light.other", "other"),
         entry("light.disabled", disabled_by="user"),
@@ -474,7 +474,7 @@ def test_template_prefills_and_creates_group(flow_module):
     storage = SimpleNamespace(get_templates=lambda: [], get_devices=lambda: [],
                               add_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -513,7 +513,7 @@ def test_save_and_reuse_custom_template(flow_module):
         add_template=AsyncMock(),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -550,7 +550,7 @@ def test_add_named_window_checks_existing_windows(
         save_window=AsyncMock(return_value=True),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._window_target = ("schedule", "one")
     flow.async_show_form = lambda **kwargs: kwargs
@@ -589,7 +589,7 @@ def test_group_window_warns_for_uncertain_solar_overlap(flow_module):
         save_window=AsyncMock(return_value=True),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._window_target = ("group", "group")
     flow.async_show_form = lambda **kwargs: kwargs
@@ -623,7 +623,7 @@ def test_existing_extra_window_blocks_another_schedule(flow_module):
     )
     storage = SimpleNamespace(get_devices=lambda: [parent], add_device=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     data = schedule(entity_id="light.one", on_time="07:00", off_time="09:00")
@@ -649,7 +649,7 @@ def test_multi_window_template_is_applied_to_new_group(flow_module):
         get_templates=lambda: [template], get_devices=lambda: [], add_group=AsyncMock()
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -684,7 +684,7 @@ def test_main_window_name_is_configurable(flow_module, operation):
         update_device=AsyncMock(), update_group=AsyncMock(),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._editing_entity = "one"
     flow._editing_group = "group"
@@ -709,7 +709,7 @@ def test_group_creation_adds_named_windows_before_atomic_save(flow_module):
 
     storage = SimpleNamespace(get_devices=lambda: [], add_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -758,7 +758,7 @@ def test_main_window_name_must_not_collide_with_template_windows(flow_module):
 
     storage = SimpleNamespace(get_devices=lambda: [], add_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow._template_defaults = flow_module.DeviceConfig(
@@ -781,7 +781,7 @@ def test_single_creation_adds_multiple_named_windows_before_save(flow_module):
 
     storage = SimpleNamespace(get_devices=lambda: [], add_device=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -835,7 +835,7 @@ def test_single_template_keeps_windows_and_sun_warning_is_confirmed_at_save(flow
     storage = SimpleNamespace(get_devices=lambda: [], get_templates=lambda: [template],
                               add_device=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -869,7 +869,7 @@ def test_single_new_window_checks_existing_schedule_on_same_device(flow_module):
     )
     storage = SimpleNamespace(get_devices=lambda: [existing], add_device=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -891,7 +891,7 @@ def test_group_draft_with_sun_window_requires_confirmation_only_at_save(flow_mod
 
     storage = SimpleNamespace(get_devices=lambda: [], add_group=AsyncMock())
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_show_menu = lambda **kwargs: kwargs
@@ -931,7 +931,7 @@ def test_edit_window_updates_only_selected_group_window(flow_module):
         save_window=AsyncMock(return_value=True),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow._window_target = ("group", "group")
     flow._editing_window = "morning"
@@ -961,7 +961,7 @@ def test_window_management_menu_selects_group_and_removes_window(flow_module):
         remove_window=AsyncMock(return_value=True),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_menu = lambda **kwargs: kwargs
     flow.async_show_form = lambda **kwargs: kwargs
@@ -994,7 +994,7 @@ def test_window_management_separates_schedule_types_and_routes_forms(flow_module
         get_group=lambda _: [group],
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_menu = lambda **kwargs: kwargs
     flow.async_show_form = lambda **kwargs: kwargs
@@ -1037,7 +1037,7 @@ def test_group_member_name_can_be_configured(flow_module):
         update_device=AsyncMock(return_value=True),
     )
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_form = lambda **kwargs: kwargs
     flow.async_create_entry = lambda **kwargs: kwargs
@@ -1064,7 +1064,7 @@ def test_template_source_selection_separates_schedule_types(flow_module, kind):
     group = flow_module.DeviceConfig(name="Group", entity_id="light.two", group_id="g1")
     storage = SimpleNamespace(get_devices=lambda: [single, group])
     flow = flow_module.ChristmasSchedulerOptionsFlow()
-    flow.hass = SimpleNamespace(data={"christmas_scheduler": {"entry": {"storage": storage}}})
+    flow.hass = SimpleNamespace(data={"simple_christmas_scheduler": {"entry": {"storage": storage}}})
     flow.config_entry = SimpleNamespace(entry_id="entry", options={})
     flow.async_show_menu = lambda **kwargs: kwargs
     flow.async_show_form = lambda **kwargs: kwargs
@@ -1089,7 +1089,7 @@ def test_template_source_selection_separates_schedule_types(flow_module, kind):
 
 @pytest.mark.parametrize("language", ["de", "en"])
 def test_type_specific_steps_have_complete_translations(flow_module, language):
-    root = Path(__file__).resolve().parents[1] / "custom_components" / "christmas_scheduler"
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "simple_christmas_scheduler"
     base = json.loads((root / "strings.json").read_text(encoding="utf-8"))
     translated = json.loads((root / "translations" / f"{language}.json").read_text(encoding="utf-8"))
     for kind in ("single", "group"):
