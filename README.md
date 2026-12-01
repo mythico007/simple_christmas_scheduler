@@ -59,3 +59,11 @@ additional details. German documentation is available in
 
 Report bugs and request features in the
 [GitHub issue tracker](https://github.com/mythico007/simple_christmas_scheduler/issues).
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+## Acknowledgements
+
+This project was developed with assistance from AI tools.
