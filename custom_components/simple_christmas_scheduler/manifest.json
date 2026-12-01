@@ -2,6 +2,7 @@
   "domain": "simple_christmas_scheduler",
   "name": "Simple Christmas Scheduler",
   "after_dependencies": ["sun"],
+  "categories": ["helpers"],
   "codeowners": ["@mythico007"],
   "config_flow": true,
   "dependencies": [],
