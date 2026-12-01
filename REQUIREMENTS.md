@@ -1,28 +1,26 @@
-# Voraussetzungen
+# Requirements
 
 ## Integration
 
-- Eine laufende Home-Assistant-Instanz mit Zugriff auf das Verzeichnis
-  `custom_components`.
-- Die Integrationsdateien müssen unter
-  `custom_components/simple_christmas_scheduler` liegen. Bei Installation über HACS
-  wird dieser Pfad automatisch verwendet. Home Assistant nach der Installation
-  oder einem Update neu starten.
-- Es sind keine zusätzlichen Python-Pakete erforderlich. Die Integration
-  deklariert keine Paketabhängigkeiten.
-- Die Integration `Sun` ist optional. Sie wird nur für Auslöser bei
-  Sonnenaufgang oder Sonnenuntergang benötigt; feste Uhrzeiten funktionieren
-  ohne sie.
-- Es wird eine Instanz der Integration unterstützt.
+- A running Home Assistant instance with access to `custom_components`, or
+  installation through HACS.
+- The integration must be installed at
+  `custom_components/simple_christmas_scheduler`. HACS places it there
+  automatically. Restart Home Assistant after installation or updates.
+- No additional Python packages are required.
+- The Home Assistant **Sun** integration is optional. It is required only for
+  sunrise and sunset triggers; fixed-time schedules work without it.
+- Only one integration instance is supported.
 
-## Lovelace-Dashboard
+## Lovelace dashboard
 
-- Für die mitgelieferte
-  `custom_components/simple_christmas_scheduler/lovelace.yaml` wird die
-  Lovelace-Karte **Auto-Entities** benötigt. Sie kann über HACS im Bereich
-  **Frontend** installiert werden; die Dashboard-Ressource muss anschließend
-  verfügbar sein.
-- Die übrigen verwendeten Karten (`vertical-stack`, `markdown`, `grid`,
-  `tile` und `entities`) gehören zu Home Assistant.
-- Die YAML-Karte wird manuell in ein bestehendes Dashboard eingefügt; sie ist
-  keine vollständige Dashboard-Konfiguration.
+- The included
+  `custom_components/simple_christmas_scheduler/lovelace.yaml` dashboard card
+  requires **Auto-Entities**. Install it through HACS under **Frontend** and
+  ensure its dashboard resource is available.
+- The other cards used (`vertical-stack`, `markdown`, `grid`, `tile`, and
+  `entities`) are built into Home Assistant.
+- The YAML is a card to add to an existing dashboard, not a complete dashboard
+  configuration.
+
+See the [German requirements](REQUIREMENTS.de.md) for the original version.

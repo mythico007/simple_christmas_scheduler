@@ -1,141 +1,138 @@
-# Versionshistorie
+# Changelog
 
-Die Integrationsversion steht in
-`custom_components\simple_christmas_scheduler\manifest.json` und folgt
-dem Schema **MAJOR.MINOR.PATCH**:
+The integration version is defined in
+`custom_components/simple_christmas_scheduler/manifest.json` and follows
+**MAJOR.MINOR.PATCH**:
 
-- **MAJOR:** inkompatible Änderungen.
-- **MINOR:** neue, abwärtskompatible Funktionen.
-- **PATCH:** Fehlerkorrekturen ohne neue Funktionen.
+- **MAJOR:** incompatible changes.
+- **MINOR:** backward-compatible features.
+- **PATCH:** bug fixes without new features.
 
-Bei jeder Veröffentlichung werden die Version im Manifest und dieses Protokoll
-gemeinsam aktualisiert. Die Versionsnummer im Manifest ist die einzige Quelle
-für die Release-Version; Home Assistant liest sie bei der Installation.
-Nach dem Austausch der Dateien muss Home Assistant neu gestartet werden.
+Update the manifest version and this changelog together for each release. The
+manifest is the source of truth for the release version. Restart Home Assistant
+after replacing the integration files.
 
-Die Konfigurationseintragsversion (`ConfigFlow.VERSION`) und die
-Speicherformat-Version (`STORAGE_VERSION`) sind unabhängig davon. Sie werden
-nur bei Änderungen des jeweiligen Datenformats samt Migration erhöht.
+The config-entry version (`ConfigFlow.VERSION`) and storage format version
+(`STORAGE_VERSION`) are independent. Increase them only when their respective
+data formats change and a migration is needed.
 
 ## 2.0.0
 
-- Die Integrations-Domain und der Installationsordner heißen nun
-  `simple_christmas_scheduler`. Bestehende Installationen müssen den alten
-  Integrations-Eintrag entfernen und die neue Integration erneut hinzufügen.
-- Gespeicherte Zeitpläne bleiben durch die unveränderte Storage-ID erhalten.
-  Entity-IDs erhalten den neuen Domain-Präfix; manuell konfigurierte Verweise
-  müssen gegebenenfalls angepasst werden.
+- Renamed the integration domain and installation directory to
+  `simple_christmas_scheduler`. Existing installations must remove the old
+  integration entry and add the renamed integration.
+- Preserved stored schedules by keeping the existing storage key. Entity IDs
+  now use the new domain prefix; manually configured references may need
+  updating.
 
 ## 1.7.0
 
-- Die Lovelace-Karte zeigt jedes Zeitfenster unter seinem Zeitplan-Schalter
-  in einer eigenen Zeile. Das bisherige Attribut `schedule` bleibt erhalten.
-- Der globale Weihnachtsmodus wird durch einen integrierten, dauerhaft
-  gespeicherten Schalter gesteuert und im Dashboard angezeigt. Ein bisheriger
-  externer Helfer wird ersetzt; sein aktueller Zustand wird einmalig übernommen.
-  Ist der Helfer nicht verfügbar, startet der neue Schalter ausgeschaltet.
-- Das Speicherformat wird auf Version 3 angehoben. Vor dem Update sichern.
+- The Lovelace card displays each time window on its own row below its schedule
+  switch. The existing `schedule` attribute remains available.
+- Replaced the external global Christmas-mode helper with a built-in,
+  persistent switch shown on the dashboard. Its previous state is imported
+  once; if the helper is unavailable, the new switch starts off.
+- Increased the storage format to version 3. Back up before upgrading.
 
 ## 1.6.0
 
-- Beim Erstellen eines Einzelzeitplans können vor dem Speichern weitere
-  benannte Zeitfenster hinzugefügt werden, auch bei Nutzung einer Vorlage.
+- Add more named time windows before saving a new individual schedule,
+  including when using a template.
 
 ## 1.5.2
 
-- Konfigurationsdialoge und Auswahlschritte unterscheiden Einzelzeitpläne
-  und Gruppenzeitpläne eindeutig, auch bei Zeitfenstern und Vorlagen.
-- Zeitplan-Schalter tragen entsprechend unterschiedliche Standardnamen;
-  vorhandene Entity-IDs und selbst vergebene Namen bleiben erhalten.
+- Clarified whether configuration dialogs and selection steps apply to
+  individual or group schedules, including windows and templates.
+- Schedule switches now have distinct default names for individual and group
+  schedules. Existing entity IDs and custom names are preserved.
 
 ## 1.5.1
 
-- Beim Löschen eines Einzel- oder Gruppenzeitplans wird auch dessen
-  Zeitplan-Schalter aus dem Home-Assistant-Entitätsregister entfernt.
-  Bereits verwaiste Zeitplan-Schalter werden beim Neuladen bereinigt.
+- Removing an individual or group schedule also removes its schedule switch
+  from Home Assistant's entity registry.
+- Orphaned schedule switches are cleaned up when the integration reloads.
 
 ## 1.5.0
 
-- Das erste Zeitfenster lässt sich beim Anlegen und Bearbeiten von Einzel- und
-  Gruppenzeitplänen benennen.
-- Beim Anlegen von Gruppen können vor dem Speichern weitere benannte
-  Zeitfenster hinzugefügt werden.
+- Name the first time window when creating or editing individual and group
+  schedules.
+- Add more named windows before saving a new group schedule.
 
 ## 1.4.0
 
-- Einzel- und Gruppenzeitpläne unterstützen mehrere benannte Zeitfenster,
-  die gemeinsam über einen Zeitplan-Schalter aktiviert werden.
-- Zeitfenster erscheinen in der Vorschau und werden in Vorlagen sowie beim
-  Herauslösen von Geräten vollständig übernommen.
-- Bestehende Zeitpläne werden als Zeitfenster „Standard“ migriert. Das
-  Speicherformat wird auf Version 2 angehoben; vor einem Downgrade sichern.
+- Individual and group schedules support multiple named time windows, managed
+  together by one schedule switch.
+- Windows appear in previews and are preserved in templates and when detaching
+  devices from groups.
+- Existing schedules migrate to a window named "Default". The storage format
+  was increased to version 2; back up before downgrading.
 
 ## 1.3.0
 
-- Vorschau der nächsten Ein- und Ausschaltaktionen oder der nächsten sieben
-  Tage im Dashboard; Sonnenzeiten werden für jeden Tag berechnet.
-- Vordefinierte Vorlagen und eigene Vorlagen aus bestehenden Zeitplänen.
-- Gruppenzeitpläne anhand eines Raums anlegen und die Geräte daraus auswählen.
-- Lovelace-Karte und Word-Anleitung um die neuen Funktionen ergänzt.
+- Added previews of upcoming actions and the next seven days; sunrise and
+  sunset times are calculated separately for each day.
+- Added built-in templates and the ability to save templates from existing
+  schedules.
+- Added group schedules created by selecting an area and its devices.
+- Updated the Lovelace card and Word guide.
 
 ## 1.2.0
 
-- Gruppenzeitpläne für mehrere Geräte anlegen und gemeinsam bearbeiten.
-- Geräte mit ihrem bisherigen Zeitplan aus einer Gruppe herauslösen.
-- Mehrere Zeitpläne pro Gerät unterstützen; feste Überschneidungen werden
-  abgelehnt und bei möglichen Überschneidungen mit Sonnenzeiten wird gewarnt.
-- Bestehende Einzelzeitpläne und deren Schalter bleiben erhalten.
+- Added group schedules for managing multiple devices together.
+- Devices can be detached from a group while retaining their previous
+  schedules.
+- Added multiple schedules per device. Fixed-time overlaps are rejected;
+  potential overlaps involving sun triggers produce a warning.
+- Existing individual schedules and their switches are preserved.
 
 ## 1.1.3
 
-- Zeitgesteuerte Aktionen werden im Home-Assistant-Eventloop statt in einem
-  Worker-Thread ausgeführt und können ihre Geräte wieder schalten.
-- Listener werden beim Entladen nur einmal entfernt; bereits vorgemerkte
-  Neuplanungen starten den Scheduler nach dem Entladen nicht erneut.
-- Sonnenzeitpläne berücksichtigen den tatsächlichen Sonnenzeitpunkt auch
-  nach dem Ereignis bei positivem Versatz und an Folgetagen.
+- Run time-triggered actions in the Home Assistant event loop instead of a
+  worker thread.
+- Ensure listeners and pending reschedules are safely handled when unloading.
+- Account for actual sun-event times after the event when applying positive
+  offsets and when scheduling following days.
 
 ## 1.1.2
 
-- Änderungen an Zeitplänen und Weihnachtsmodus lösen nun zuverlässig das
-  Neuladen der Integration aus. Zuvor konnten Timer und Zeitplan-Schalter
-  nach dem Speichern unverändert bleiben.
-- Feste Schaltzeiten akzeptieren sowohl `HH:MM` als auch `HH:MM:SS`.
-- Bei gesperrtem Weihnachtsmodus wird kein veralteter nächster Schaltzeitpunkt
-  mehr angezeigt.
+- Schedule and Christmas-mode changes now reliably reload the integration.
+- Fixed-time triggers accept both `HH:MM` and `HH:MM:SS`.
+- A disabled Christmas mode no longer shows a stale next action.
 
 ## 1.1.1
 
-- Statussensoren erhalten bei einer Neuanlage sprachunabhängige Entity-IDs,
-  passend zur mitgelieferten Lovelace-Karte. Deutsche Anzeigenamen bleiben erhalten.
-- Statussensoren verwenden nun die Home-Assistant-Basisklasse `SensorEntity`.
-- Bereits registrierte Entity-IDs bleiben unverändert. Falls diese noch vom
-  übersetzten Namen abgeleitet sind, müssen sie in den Entitätseinstellungen
-  einmalig auf `sensor.christmas_scheduler_next_event`,
-  `sensor.christmas_scheduler_active_devices` und
-  `sensor.christmas_scheduler_last_action` geändert werden. Die Ziel-IDs dürfen
-  nicht bereits von anderen Entitäten belegt sein.
+- New status sensors receive language-independent entity IDs that match the
+  included Lovelace card; German display names remain available.
+- Status sensors now use Home Assistant's `SensorEntity` base class.
+- Existing entity IDs remain unchanged. If an ID was derived from a translated
+  name, it may need to be changed once to
+  `sensor.christmas_scheduler_next_event`,
+  `sensor.christmas_scheduler_active_devices`, or
+  `sensor.christmas_scheduler_last_action`. Make sure the target ID is not
+  already assigned to another entity.
 
 ## 1.1.0
 
-### Neu
+### Added
 
-- Automatische Anzeige des eingestellten Zeitplans unter den Lovelace-Schaltern.
-- Bedingt sichtbare Uhrzeit- und Abweichungsfelder im Zeitplan-Dialog.
-- Erläuterungen zu Pflichtfeldern und optionalen Sonnen-Abweichungen.
+- Automatically display the configured schedule below Lovelace switches.
+- Show time and offset fields only when relevant.
+- Explain required fields and optional sun offsets.
 
-### Korrigiert
+### Fixed
 
-- Bei festen Uhrzeiten ist keine Sonnen-Abweichung mehr erforderlich.
-- Beim Bearbeiten bleiben die Werte ausgeblendeter Felder erhalten.
-- Sichtbar geleerte Sonnen-Abweichungen werden als keine Abweichung gespeichert.
+- Sun offsets are no longer required for fixed-time triggers.
+- Preserve hidden values when editing schedules.
+- Treat cleared, visible sun offsets as no offset.
 
-### Kompatibilität
+### Compatibility
 
-- Der Konfigurationsdialog ist auf Home Assistant Core 2026.11.3 ausgerichtet.
-- Bestehende gespeicherte Zeitpläne benötigen keine Datenmigration.
+- The configuration flow targets Home Assistant Core 2026.11.3.
+- Existing schedules require no data migration.
 
 ## 1.0.0
 
-- Ausgangsversion der lokalen Integration mit Gerätezeitplänen,
-  Sonnenereignissen, festen Uhrzeiten und optionalem Weihnachtsmodus.
+- Initial local integration with device schedules, sun events, fixed times, and
+  an optional Christmas mode.
+
+See the [German changelog](CHANGELOG.de.md) for the original version.

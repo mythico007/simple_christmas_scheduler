@@ -1,52 +1,54 @@
 # Christmas Scheduler
 
-Eine Home-Assistant-Integration zum Planen saisonaler Beleuchtung. Sie
-unterstützt einzelne Geräte und Gerätegruppen, mehrere benannte Zeitfenster,
-feste Uhrzeiten und Sonnenaufgang/-untergang mit optionalem Versatz.
+A Home Assistant custom integration for scheduling seasonal lighting. Create
+individual or group schedules with multiple named time windows, fixed times,
+sunrise, or sunset triggers with optional offsets.
 
-## Installation mit HACS
+## Features
 
-1. Öffne in Home Assistant **HACS → Integrationen**.
-2. Suche nach **Christmas Scheduler** und installiere die Integration.
-3. Starte Home Assistant neu.
-4. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und
-   wähle **Christmas Scheduler**.
+- Schedule lights and switches individually or in groups.
+- Use fixed times or sunrise and sunset triggers.
+- Add multiple named time windows to each schedule.
+- Preview upcoming actions and the next seven days.
+- Create schedules from built-in or saved templates.
+- Manage schedules through the integration's options flow.
 
-Falls das Repository noch nicht im HACS-Standardverzeichnis verfügbar ist,
-füge die GitHub-Repository-URL in HACS über **⋮ → Benutzerdefinierte
-Repositories** als Typ **Integration** hinzu.
+## Installation with HACS
 
-## Verwendung
+This repository is not yet listed in the HACS default store. Add it as a
+custom repository:
 
-Nach dem Hinzufügen findest du die Zeitplanverwaltung in den Optionen des
-Integrations-Eintrags. Dort lassen sich Einzel- und Gruppenzeitpläne,
-Zeitfenster und Vorlagen verwalten. Zeitpläne können Geräte anhand fester
-Uhrzeiten oder Sonnenereignissen schalten. Die Integration benötigt keine
-zusätzlichen Python-Pakete; für Sonnenereignisse wird die Home-Assistant-
-Integration **Sun** benötigt.
+1. In Home Assistant, open **HACS → Integrations → ⋮ → Custom repositories**.
+2. Enter `https://github.com/mythico007/simple_christmas_scheduler`.
+3. Select **Integration** as the category and add the repository.
+4. Install **Christmas Scheduler** and restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration** and select
+   **Christmas Scheduler**.
 
-## Migration von 1.x
+## Migrating from version 1.x
 
-Version 2.0 verwendet die neue Integrations-Domain
-`simple_christmas_scheduler`. Erstelle vor dem Wechsel ein Home-Assistant-
-Backup, entferne den bisherigen Integrations-Eintrag und installiere die
-Integration mit dem neuen Ordner `custom_components/simple_christmas_scheduler`
-erneut. Entferne den alten Ordner `custom_components/christmas_scheduler`, falls
-er nach dem Wechsel noch vorhanden ist. Danach kannst du die Integration wie
-zuvor hinzufügen. Die Zeitpläne bleiben im bisherigen Speicher erhalten. Durch
-den Domain-Wechsel ändern sich Entity-IDs; manuell konfigurierte Dashboards und
-Automationen müssen gegebenenfalls angepasst werden.
+Version 2.0 changes the integration domain to `simple_christmas_scheduler`.
+Back up Home Assistant before upgrading. Remove the old integration entry and
+install the integration from
+`custom_components/simple_christmas_scheduler`. Remove the old
+`custom_components/christmas_scheduler` directory if it remains after the
+upgrade, then add the integration again.
 
-Eine optionale Dashboard-Karte liegt unter
+Existing schedules are retained using the previous storage key. Entity IDs use
+the new domain prefix, so update any manually configured dashboards and
+automations as needed.
+
+## Dashboard
+
+An optional Lovelace card is available at
 [`custom_components/simple_christmas_scheduler/lovelace.yaml`](custom_components/simple_christmas_scheduler/lovelace.yaml).
-Kopiere ihren Inhalt in ein Lovelace-Dashboard. Die Karte verwendet
-**Auto-Entities**, das separat über HACS im Bereich **Frontend** installiert
-werden muss.
+Copy its contents into an existing dashboard. The card requires the
+**Auto-Entities** Lovelace card, available through HACS under **Frontend**.
 
-Weitere Anforderungen und Hinweise stehen in
-[REQUIREMENTS.md](REQUIREMENTS.md); Änderungen je Version in
-[CHANGELOG.md](CHANGELOG.md).
+See [requirements](REQUIREMENTS.md) and the [changelog](CHANGELOG.md) for
+additional details. German documentation is available in
+[README.de.md](README.de.md), [REQUIREMENTS.de.md](REQUIREMENTS.de.md), and
+[CHANGELOG.de.md](CHANGELOG.de.md).
 
-Fehler und Funktionswünsche kannst du im
-[GitHub-Issue-Tracker](https://github.com/mythico007/simple_christmas_scheduler/issues)
-melden.
+Report bugs and request features in the
+[GitHub issue tracker](https://github.com/mythico007/simple_christmas_scheduler/issues).
