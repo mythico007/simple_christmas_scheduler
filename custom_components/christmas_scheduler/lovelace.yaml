@@ -1,0 +1,185 @@
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |
+      ## Weihnachtsbeleuchtung
+      Zentrale Übersicht deiner saisonalen Beleuchtung.
+      Geräte und Zeitpläne verwaltest du unter **Einstellungen → Geräte & Dienste → Christmas Scheduler → Optionen**.
+      Die Schalterliste wird automatisch befüllt. Dafür muss die Lovelace-Karte **Auto-Entities** installiert sein.
+      Geräteschalter stehen direkt unter ihrem Gruppenschalter und folgen dessen Raumzuordnung.
+      Unter jedem Schalter steht jedes Zeitfenster in einer eigenen Zeile für Ein → Aus. 🌅 bedeutet Sonnenaufgang, 🌇 Sonnenuntergang.
+      Gruppen haben einen Gruppenschalter und je Gerät einen eigenen Schalter. Der Gruppenschalter hat Vorrang: Ist er aus, bleiben alle Geräte gesperrt. Ist er an, steuert der jeweilige Geräteschalter das einzelne Gerät.
+      Anzeigenamen der Gruppengeräte kannst du in den Optionen unter **Gruppengeräte benennen** festlegen.
+      Ein Zeitplan kann mehrere benannte Zeitfenster enthalten; der jeweilige Zeitplanschalter aktiviert oder pausiert sie gemeinsam.
+      Der globale Weihnachtsmodus aktiviert oder pausiert alle Zeitpläne.
+
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.christmas_scheduler_next_event
+      - type: tile
+        entity: sensor.christmas_scheduler_active_devices
+      - type: tile
+        entity: sensor.christmas_scheduler_last_action
+
+  - type: entities
+    title: Zeitplanvorschau
+    entities:
+      - entity: select.christmas_scheduler_preview_period
+
+  - type: markdown
+    content: |
+      {% set period = states('select.christmas_scheduler_preview_period') %}
+      {% set events = state_attr('sensor.christmas_scheduler_schedule_preview',
+                                 'week' if period == 'week' else 'next') or [] %}
+      {% if events %}
+      {% for event in events %}
+      **{{ as_timestamp(event.time) | timestamp_custom('%d.%m.%Y %H:%M', true) }}**
+      {{ event.name }} / {{ event.window }} – {{ 'Ein' if event.action == 'on' else 'Aus' }}
+      ({{ event.entities | join(', ') }})
+
+      {% endfor %}
+      {% else %}
+      Keine aktiven Aktionen geplant. Prüfe Zeitplanschalter, Weihnachtsmodus und Sonnen-Integration.
+      {% endif %}
+
+  - type: custom:auto-entities
+    card:
+      type: entities
+      title: Zeitpläne nach Räumen
+      show_header_toggle: false
+    filter:
+      template: |
+        {% set scheduler_entities = integration_entities('christmas_scheduler') %}
+        {% set result = namespace(items=[], assigned=[]) %}
+        {% set mode_switches = namespace(items=[]) %}
+        {% for entity_id in scheduler_entities %}
+          {% if entity_id.startswith('switch.') and state_attr(entity_id, 'scheduler_role') == 'christmas_mode' %}
+            {% set mode_switches.items = mode_switches.items + [entity_id] %}
+          {% endif %}
+        {% endfor %}
+        {% if mode_switches.items %}
+          {% set result.items = result.items + [{'type': 'section', 'label': 'Weihnachtsmodus'}] %}
+          {% for entity_id in mode_switches.items %}
+            {% set result.items = result.items + [{'entity': entity_id}] %}
+            {% set result.assigned = result.assigned + [entity_id] %}
+          {% endfor %}
+        {% endif %}
+        {% set rooms = namespace(items=[]) %}
+        {% for area_id in areas() %}
+          {% set rooms.items = rooms.items + [{'id': area_id, 'name': area_name(area_id)}] %}
+        {% endfor %}
+        {% for room in rooms.items | sort(attribute='name', case_sensitive=false) %}
+          {% set room_switches = namespace(items=[]) %}
+          {% set room_entities = area_entities(room.id) %}
+          {% for entity_id in scheduler_entities %}
+            {% set belongs_to_room = entity_id in room_entities %}
+            {% set role = state_attr(entity_id, 'scheduler_role') or '' %}
+            {% set group_id = state_attr(entity_id, 'scheduler_group_id') or '' %}
+            {% if role == 'group_member_schedule' %}
+              {% set parent = namespace(found=false, belongs=false) %}
+              {% for candidate in scheduler_entities %}
+                {% if state_attr(candidate, 'scheduler_role') == 'group_schedule'
+                      and state_attr(candidate, 'scheduler_group_id') == group_id %}
+                  {% set parent.found = true %}
+                  {% if candidate in room_entities %}
+                    {% set parent.belongs = true %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+              {% if parent.found %}
+                {% set belongs_to_room = parent.belongs %}
+              {% endif %}
+            {% endif %}
+            {% if belongs_to_room and entity_id.startswith('switch.') and entity_id not in result.assigned %}
+              {% set name = entity_name(entity_id) or entity_id %}
+              {% set order = '1|' ~ name %}
+              {% if role == 'group_schedule' %}
+                {% set order = '0|' ~ name ~ '|0' %}
+              {% elif role == 'group_member_schedule' %}
+                {% set parent = namespace(name='') %}
+                {% for candidate in scheduler_entities %}
+                  {% if state_attr(candidate, 'scheduler_role') == 'group_schedule'
+                        and state_attr(candidate, 'scheduler_group_id') == group_id %}
+                    {% set parent.name = entity_name(candidate) or candidate %}
+                  {% endif %}
+                {% endfor %}
+                {% if parent.name %}
+                  {% set order = '0|' ~ parent.name ~ '|1|' ~ name %}
+                {% endif %}
+              {% endif %}
+              {% set room_switches.items = room_switches.items + [{
+                'entity': entity_id, 'name': name, 'role': role,
+                'group_id': group_id, 'order': order
+              }] %}
+            {% endif %}
+          {% endfor %}
+          {% if room_switches.items %}
+            {% set result.items = result.items + [{'type': 'section', 'label': room.name}] %}
+            {% for item in room_switches.items | sort(attribute='order', case_sensitive=false) %}
+              {% set result.items = result.items + [{'entity': item.entity}] %}
+              {% if item.role != 'group_member_schedule' %}
+                {% set windows = state_attr(item.entity, 'schedule_windows') or [] %}
+                {% for window in windows %}
+                  {% set result.items = result.items + [{'type': 'text', 'icon': 'mdi:clock-outline', 'name': window.name, 'text': window.schedule}] %}
+                {% endfor %}
+                {% if not windows and state_attr(item.entity, 'schedule') %}
+                  {% set result.items = result.items + [{'type': 'text', 'icon': 'mdi:clock-outline', 'name': 'Zeitplan', 'text': state_attr(item.entity, 'schedule')}] %}
+                {% endif %}
+              {% endif %}
+              {% set result.assigned = result.assigned + [item.entity] %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        {% set unassigned = namespace(items=[]) %}
+        {% for entity_id in scheduler_entities %}
+          {% if entity_id.startswith('switch.') and entity_id not in result.assigned %}
+            {% set unassigned.items = unassigned.items + [entity_id] %}
+          {% endif %}
+        {% endfor %}
+        {% if unassigned.items %}
+          {% set result.items = result.items + [{'type': 'section', 'label': 'Kein Raum zugewiesen'}] %}
+          {% set unassigned_switches = namespace(items=[]) %}
+          {% for entity_id in unassigned.items %}
+            {% set name = entity_name(entity_id) or entity_id %}
+            {% set role = state_attr(entity_id, 'scheduler_role') or '' %}
+            {% set group_id = state_attr(entity_id, 'scheduler_group_id') or '' %}
+            {% set order = '1|' ~ name %}
+            {% if role == 'group_schedule' %}
+              {% set order = '0|' ~ name ~ '|0' %}
+            {% elif role == 'group_member_schedule' %}
+              {% set parent = namespace(name='') %}
+              {% for candidate in scheduler_entities %}
+                {% if state_attr(candidate, 'scheduler_role') == 'group_schedule'
+                      and state_attr(candidate, 'scheduler_group_id') == group_id %}
+                  {% set parent.name = entity_name(candidate) or candidate %}
+                {% endif %}
+              {% endfor %}
+              {% if parent.name %}
+                {% set order = '0|' ~ parent.name ~ '|1|' ~ name %}
+              {% endif %}
+            {% endif %}
+            {% set unassigned_switches.items = unassigned_switches.items + [{
+              'entity': entity_id, 'role': role, 'order': order
+            }] %}
+          {% endfor %}
+          {% for item in unassigned_switches.items | sort(attribute='order', case_sensitive=false) %}
+            {% set result.items = result.items + [{'entity': item.entity}] %}
+            {% if item.role != 'group_member_schedule' %}
+              {% set windows = state_attr(item.entity, 'schedule_windows') or [] %}
+              {% for window in windows %}
+                {% set result.items = result.items + [{'type': 'text', 'icon': 'mdi:clock-outline', 'name': window.name, 'text': window.schedule}] %}
+              {% endfor %}
+              {% if not windows and state_attr(item.entity, 'schedule') %}
+                {% set result.items = result.items + [{'type': 'text', 'icon': 'mdi:clock-outline', 'name': 'Zeitplan', 'text': state_attr(item.entity, 'schedule')}] %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        {{ result.items | to_json }}
+    show_empty: false
+    else:
+      type: markdown
+      content: Noch sind keine Zeitpläne eingerichtet.

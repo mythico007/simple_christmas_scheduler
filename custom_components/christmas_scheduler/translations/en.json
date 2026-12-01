@@ -1,0 +1,524 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Christmas Scheduler",
+        "description": "Create a central scheduler for seasonal lighting.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only one Christmas Scheduler instance is supported."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage schedules",
+        "menu_options": {
+          "add_device": "Create an individual schedule",
+          "edit_device": "Edit an individual schedule",
+          "remove_device": "Remove an individual schedule",
+          "add_group": "Create a group schedule",
+          "edit_group": "Edit a group schedule",
+          "edit_group_member_name": "Name devices in a group",
+          "detach_group_device": "Detach a device from a group",
+          "remove_group": "Remove a group schedule",
+          "add_group_room": "Create a group schedule by area",
+          "use_template": "Create schedule from template",
+          "save_template": "Save schedule as template",
+          "remove_template": "Delete a custom template",
+          "manage_windows": "Manage schedule time windows"
+        }
+      },
+      "manage_single_windows": {
+        "title": "Select an individual schedule",
+        "data": {
+          "schedule": "Individual schedule"
+        }
+      },
+      "save_single_template": {
+        "title": "Save individual schedule as a template",
+        "description": "All time windows are copied, but device assignments are not.",
+        "data": {
+          "source": "Individual schedule"
+        }
+      },
+      "single_template_name": {
+        "title": "Name template from individual schedule",
+        "data": {
+          "name": "Template name"
+        }
+      },
+      "single_window_actions": {
+        "title": "Individual schedule: manage time windows",
+        "menu_options": {
+          "add_window": "Add time window",
+          "select_window_edit": "Edit time window",
+          "select_window_remove": "Remove time window"
+        }
+      },
+      "single_select_window_edit": {
+        "title": "Individual schedule: select a time window to edit",
+        "data": {
+          "window_id": "Time window"
+        }
+      },
+      "single_select_window_remove": {
+        "title": "Individual schedule: remove a time window",
+        "data": {
+          "window_id": "Time window"
+        }
+      },
+      "single_add_window": {
+        "title": "Individual schedule: add a time window",
+        "description": "Name the window and configure its on and off triggers.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "single_edit_window": {
+        "title": "Individual schedule: edit a time window",
+        "description": "Changes apply to this individual schedule.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "single_confirm_sun_overlap": {
+        "title": "Individual schedule: possible overlap",
+        "description": "The active periods for {entities} may overlap depending on the date because of solar triggers. Continue only if you accept this.",
+        "data": {
+          "confirm": "Save despite possible overlap"
+        }
+      },
+      "single_conflict": {
+        "title": "Individual schedule: schedule overlap",
+        "description": "The active periods for {entities} overlap. Please change the schedule."
+      },
+      "manage_group_windows": {
+        "title": "Select a group schedule",
+        "data": {
+          "schedule": "Group schedule"
+        }
+      },
+      "save_group_template": {
+        "title": "Save group schedule as a template",
+        "description": "All time windows are copied, but device assignments are not.",
+        "data": {
+          "source": "Group schedule"
+        }
+      },
+      "group_template_name": {
+        "title": "Name template from group schedule",
+        "data": {
+          "name": "Template name"
+        }
+      },
+      "group_window_actions": {
+        "title": "Group schedule: manage time windows",
+        "menu_options": {
+          "add_window": "Add time window",
+          "select_window_edit": "Edit time window",
+          "select_window_remove": "Remove time window"
+        }
+      },
+      "group_select_window_edit": {
+        "title": "Group schedule: select a time window to edit",
+        "data": {
+          "window_id": "Time window"
+        }
+      },
+      "group_select_window_remove": {
+        "title": "Group schedule: remove a time window",
+        "data": {
+          "window_id": "Time window"
+        }
+      },
+      "group_add_window": {
+        "title": "Group schedule: add a time window",
+        "description": "Name the window and configure its on and off triggers.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "group_edit_window": {
+        "title": "Group schedule: edit a time window",
+        "description": "Changes apply to every device in this group schedule.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "group_confirm_sun_overlap": {
+        "title": "Group schedule: possible overlap",
+        "description": "The active periods for {entities} may overlap depending on the date because of solar triggers. Continue only if you accept this.",
+        "data": {
+          "confirm": "Save despite possible overlap"
+        }
+      },
+      "group_conflict": {
+        "title": "Group schedule: schedule overlap",
+        "description": "The active periods for {entities} overlap. Please change the schedule."
+      },
+      "add_device": {
+        "title": "Create an individual schedule",
+        "description": "Configure the first time window; you can add more before saving. Fixed-time triggers require a time. Sun offsets are optional: leave blank for no offset; negative values such as -00:30:00 mean earlier.",
+        "data": {
+          "entity_id": "Light or switch",
+          "name": "Individual schedule name",
+          "window_name": "First time window name",
+          "enabled": "Schedule enabled",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (optional, HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (optional, HH:MM:SS)"
+        },
+        "data_description": {
+          "on_time": "Required for a fixed-time trigger; not used for sun events.",
+          "on_offset": "Optional for sun events; leave blank for no offset. Not used for a fixed-time trigger.",
+          "off_time": "Required for a fixed-time trigger; not used for sun events.",
+          "off_offset": "Optional for sun events; leave blank for no offset. Not used for a fixed-time trigger."
+        }
+      },
+      "edit_device": {
+        "title": "Select an individual schedule to edit",
+        "data": {
+          "entity_id": "Individual schedule"
+        }
+      },
+      "edit_device_config": {
+        "title": "Edit an individual schedule",
+        "description": "Fixed-time triggers require a time. Sunrise and sunset offsets are optional: leave blank for no offset; negative values such as -00:30:00 mean earlier.",
+        "data": {
+          "entity_id": "Device",
+          "name": "Individual schedule name",
+          "window_name": "First time window name",
+          "enabled": "Schedule enabled",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (optional, HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (optional, HH:MM:SS)"
+        },
+        "data_description": {
+          "on_time": "Required for a fixed-time trigger; not used for sun events.",
+          "on_offset": "Optional for sun events; leave blank for no offset. Not used for a fixed-time trigger.",
+          "off_time": "Required for a fixed-time trigger; not used for sun events.",
+          "off_offset": "Optional for sun events; leave blank for no offset. Not used for a fixed-time trigger."
+        }
+      },
+      "manage_windows": {
+        "title": "Manage time windows: choose a schedule type",
+        "menu_options": {
+          "manage_single_windows": "Manage an individual schedule's time windows",
+          "manage_group_windows": "Manage a group schedule's time windows"
+        }
+      },
+      "window_actions": {
+        "title": "Manage time windows",
+        "menu_options": {
+          "add_window": "Add time window",
+          "select_window_edit": "Edit time window",
+          "select_window_remove": "Remove time window"
+        }
+      },
+      "select_window_edit": {
+        "title": "Edit time window",
+        "data": {"window_id": "Time window"}
+      },
+      "select_window_remove": {
+        "title": "Remove time window",
+        "data": {"window_id": "Time window"}
+      },
+      "add_window": {
+        "title": "Add time window",
+        "description": "Name the window and configure its on and off triggers.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "edit_window": {
+        "title": "Edit time window",
+        "description": "Changes to a group schedule apply to every group member.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "add_group_room": {
+        "title": "Select an area for a group schedule",
+        "description": "Then select the individual lights and switches in this area.",
+        "data": {
+          "area_id": "Area"
+        }
+      },
+      "use_template": {
+        "title": "Choose a template",
+        "description": "You can adjust the times before saving.",
+        "data": {"template_id": "Schedule template"}
+      },
+      "template_target": {
+        "title": "Use template",
+        "data": {"target": "Create a schedule for"}
+      },
+      "save_template": {
+        "title": "Save a template: choose a schedule type",
+        "menu_options": {
+          "save_single_template": "Save an individual schedule as a template",
+          "save_group_template": "Save a group schedule as a template"
+        }
+      },
+      "template_name": {
+        "title": "Name template",
+        "data": {"name": "Template name"}
+      },
+      "remove_template": {
+        "title": "Delete custom template",
+        "data": {"template_id": "Template"}
+      },
+      "add_group": {
+        "title": "Create a group schedule",
+        "description": "Configure the first time window. You can add further windows before saving.",
+        "data": {
+          "entity_ids": "Devices",
+          "name": "Group name",
+          "window_name": "First time window name",
+          "enabled": "Schedule enabled",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "single_draft_actions": {
+        "title": "Create an individual schedule: time windows",
+        "description": "Configured windows: {windows}. Add another window or save the individual schedule.",
+        "menu_options": {
+          "add_single_window": "Add another time window",
+          "save_single": "Save individual schedule"
+        }
+      },
+      "add_single_window": {
+        "title": "Create an individual schedule: add a time window",
+        "description": "Name the window and configure its on and off triggers.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "group_draft_actions": {
+        "title": "Create a group schedule: time windows",
+        "description": "Configured windows: {windows}. Add another window or save the group.",
+        "menu_options": {
+          "add_group_window": "Add another time window",
+          "save_group": "Save group schedule"
+        }
+      },
+      "add_group_window": {
+        "title": "Create a group schedule: add a time window",
+        "description": "Name the window and configure its on and off triggers.",
+        "data": {
+          "name": "Time window name",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "edit_group": {
+        "title": "Select group schedule",
+        "data": {"group_id": "Group"}
+      },
+      "edit_group_config": {
+        "title": "Edit group schedule",
+        "description": "Changes apply to all devices in this group.",
+        "data": {
+          "name": "Group name",
+          "window_name": "First time window name",
+          "enabled": "Schedule enabled",
+          "on_type": "Turn-on trigger",
+          "on_time": "Turn-on time",
+          "on_offset": "Turn-on offset (HH:MM:SS)",
+          "off_type": "Turn-off trigger",
+          "off_time": "Turn-off time",
+          "off_offset": "Turn-off offset (HH:MM:SS)"
+        }
+      },
+      "detach_group_device": {
+        "title": "Select a group schedule to detach from",
+        "data": {
+          "group_id": "Group"
+        }
+      },
+      "detach_group_member": {
+        "title": "Detach a device from a group schedule",
+        "description": "The device keeps an independent individual schedule with all time windows.",
+        "data": {
+          "entity_id": "Device"
+        }
+      },
+      "remove_group": {
+        "title": "Remove group schedule",
+        "description": "This removes the shared schedule from every group member.",
+        "data": {"group_id": "Group"}
+      },
+      "edit_group_member_name": {
+        "title": "Choose a group to name its devices",
+        "data": {"group_id": "Group"}
+      },
+      "select_group_member_name": {
+        "title": "Choose a device in the group",
+        "data": {"schedule_id": "Device"}
+      },
+      "set_group_member_display_name": {
+        "title": "Set the device switch name",
+        "description": "Leave the name empty to use the device's Home Assistant name.",
+        "data": {"display_name": "Display name"}
+      },
+      "confirm_sun_overlap": {
+        "title": "Possible schedule overlap",
+        "description": "The active periods for {entities} may overlap depending on the date because of solar triggers. Continue only if you accept this.",
+        "data": {"confirm": "Save despite possible overlap"}
+      },
+      "conflict": {
+        "title": "Schedule overlap",
+        "description": "The active periods for {entities} overlap. Please change the schedule."
+      },
+      "remove_device": {
+        "title": "Remove an individual schedule",
+        "data": {
+          "entity_id": "Individual schedule"
+        }
+      }
+    },
+    "error": {
+      "already_configured": "This entity already has a schedule.",
+      "invalid_offset": "Enter a valid signed HH:MM:SS offset.",
+      "time_required": "A time is required for a fixed-time trigger.",
+      "entities_required": "Select at least one device.",
+      "schedule_overlap": "This schedule overlaps an existing schedule.",
+      "entities_not_in_area": "Select only devices in the selected area.",
+      "name_required": "Enter a name.",
+      "window_name_duplicate": "This time window name is already in use."
+    },
+    "abort": {
+      "no_devices": "There are no configured devices.",
+      "device_not_found": "The selected device no longer exists.",
+      "no_groups": "There are no group schedules.",
+      "group_not_found": "The selected group no longer exists.",
+      "conflict_not_confirmed": "The schedule was not saved.",
+      "no_area_devices": "This area has no enabled registered lights or switches.",
+      "no_templates": "There are no custom templates.",
+      "template_not_found": "The selected template no longer exists.",
+      "invalid_template_target": "The selected target is invalid.",
+      "only_one_window": "A schedule must keep at least one time window.",
+      "window_not_found": "The time window no longer exists."
+    }
+  },
+  "selector": {
+    "template_target": {
+      "options": {
+        "device": "Individual schedule for one device",
+        "group": "Group schedule for multiple devices",
+        "room": "Group schedule for devices in an area"
+      }
+    },
+    "trigger_type": {
+      "options": {
+        "time": "Fixed time",
+        "sunrise": "Sunrise",
+        "sunset": "Sunset"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_event": {
+        "name": "Next event"
+      },
+      "active_devices": {
+        "name": "Active devices"
+      },
+      "last_action": {
+        "name": "Last action"
+      },
+      "schedule_preview": {
+        "name": "Schedule preview"
+      }
+    },
+    "switch": {
+      "christmas_mode": {
+        "name": "Christmas mode"
+      },
+      "schedule": {
+        "name": "{name} schedule"
+      },
+      "single_schedule": {
+        "name": "Individual schedule for {name}"
+      },
+      "group_schedule": {
+        "name": "Group schedule for {name}"
+      },
+      "group_member_schedule": {
+        "name": "Schedule for {name}"
+      }
+    },
+    "select": {
+      "preview_period": {
+        "name": "Preview period",
+        "state": {
+          "next": "Next actions",
+          "week": "Next seven days"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weihnachtszeitplaner",
+        "description": "Erstellt einen zentralen Zeitplan für die Weihnachtsbeleuchtung.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Es kann nur eine Instanz des Weihnachtszeitplaners eingerichtet werden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zeitpläne verwalten",
+        "menu_options": {
+          "add_device": "Einzelzeitplan erstellen",
+          "edit_device": "Einzelzeitplan bearbeiten",
+          "remove_device": "Einzelzeitplan entfernen",
+          "add_group": "Gruppenzeitplan erstellen",
+          "edit_group": "Gruppenzeitplan bearbeiten",
+          "edit_group_member_name": "Gruppengeräte benennen",
+          "detach_group_device": "Gerät aus Gruppe herauslösen",
+          "remove_group": "Gruppenzeitplan entfernen",
+          "add_group_room": "Gruppenzeitplan für einen Raum erstellen",
+          "use_template": "Zeitplan aus Vorlage erstellen",
+          "save_template": "Zeitplan als Vorlage speichern",
+          "remove_template": "Eigene Vorlage löschen",
+          "manage_windows": "Zeitfenster eines Zeitplans verwalten"
+        }
+      },
+      "manage_single_windows": {
+        "title": "Einzelzeitplan für Zeitfensterverwaltung auswählen",
+        "data": {
+          "schedule": "Einzelzeitplan"
+        }
+      },
+      "save_single_template": {
+        "title": "Einzelzeitplan als Vorlage speichern",
+        "description": "Alle Zeitfenster werden übernommen, keine Gerätezuordnungen.",
+        "data": {
+          "source": "Einzelzeitplan"
+        }
+      },
+      "single_template_name": {
+        "title": "Vorlage aus Einzelzeitplan benennen",
+        "data": {
+          "name": "Name der Vorlage"
+        }
+      },
+      "single_window_actions": {
+        "title": "Zeitfenster des Einzelzeitplans verwalten",
+        "menu_options": {
+          "add_window": "Zeitfenster hinzufügen",
+          "select_window_edit": "Zeitfenster bearbeiten",
+          "select_window_remove": "Zeitfenster entfernen"
+        }
+      },
+      "single_select_window_edit": {
+        "title": "Zeitfenster des Einzelzeitplans zum Bearbeiten auswählen",
+        "data": {
+          "window_id": "Zeitfenster"
+        }
+      },
+      "single_select_window_remove": {
+        "title": "Zeitfenster des Einzelzeitplans entfernen",
+        "data": {
+          "window_id": "Zeitfenster"
+        }
+      },
+      "single_add_window": {
+        "title": "Zeitfenster zum Einzelzeitplan hinzufügen",
+        "description": "Vergib einen Namen und stelle das Ein- und Ausschalten ein.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "single_edit_window": {
+        "title": "Zeitfenster des Einzelzeitplans bearbeiten",
+        "description": "Änderungen gelten für diesen Einzelzeitplan.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "single_confirm_sun_overlap": {
+        "title": "Mögliche Überschneidung: Einzelzeitplan",
+        "description": "Bei {entities} können sich die Einschaltzeiträume wegen Sonnenzeiten abhängig vom Datum überschneiden. Nur fortfahren, wenn du das akzeptierst.",
+        "data": {
+          "confirm": "Trotz möglicher Überschneidung speichern"
+        }
+      },
+      "single_conflict": {
+        "title": "Überschneidung: Einzelzeitplan",
+        "description": "Für {entities} überschneiden sich die Einschaltzeiträume. Bitte Zeitplan ändern."
+      },
+      "manage_group_windows": {
+        "title": "Gruppenzeitplan für Zeitfensterverwaltung auswählen",
+        "data": {
+          "schedule": "Gruppenzeitplan"
+        }
+      },
+      "save_group_template": {
+        "title": "Gruppenzeitplan als Vorlage speichern",
+        "description": "Alle Zeitfenster werden übernommen, keine Gerätezuordnungen.",
+        "data": {
+          "source": "Gruppenzeitplan"
+        }
+      },
+      "group_template_name": {
+        "title": "Vorlage aus Gruppenzeitplan benennen",
+        "data": {
+          "name": "Name der Vorlage"
+        }
+      },
+      "group_window_actions": {
+        "title": "Zeitfenster des Gruppenzeitplans verwalten",
+        "menu_options": {
+          "add_window": "Zeitfenster hinzufügen",
+          "select_window_edit": "Zeitfenster bearbeiten",
+          "select_window_remove": "Zeitfenster entfernen"
+        }
+      },
+      "group_select_window_edit": {
+        "title": "Zeitfenster des Gruppenzeitplans zum Bearbeiten auswählen",
+        "data": {
+          "window_id": "Zeitfenster"
+        }
+      },
+      "group_select_window_remove": {
+        "title": "Zeitfenster des Gruppenzeitplans entfernen",
+        "data": {
+          "window_id": "Zeitfenster"
+        }
+      },
+      "group_add_window": {
+        "title": "Zeitfenster zum Gruppenzeitplan hinzufügen",
+        "description": "Vergib einen Namen und stelle das Ein- und Ausschalten ein.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "group_edit_window": {
+        "title": "Zeitfenster des Gruppenzeitplans bearbeiten",
+        "description": "Änderungen gelten für alle Geräte dieses Gruppenzeitplans.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "group_confirm_sun_overlap": {
+        "title": "Mögliche Überschneidung: Gruppenzeitplan",
+        "description": "Bei {entities} können sich die Einschaltzeiträume wegen Sonnenzeiten abhängig vom Datum überschneiden. Nur fortfahren, wenn du das akzeptierst.",
+        "data": {
+          "confirm": "Trotz möglicher Überschneidung speichern"
+        }
+      },
+      "group_conflict": {
+        "title": "Überschneidung: Gruppenzeitplan",
+        "description": "Für {entities} überschneiden sich die Einschaltzeiträume. Bitte Zeitplan ändern."
+      },
+      "add_device": {
+        "title": "Einzelzeitplan erstellen",
+        "description": "Richte das erste Zeitfenster ein; weitere kannst du vor dem Speichern hinzufügen. Für „Feste Uhrzeit“ ist eine Uhrzeit erforderlich. Bei Sonnenzeiten ist die Abweichung optional: Leer bedeutet keine Abweichung, negative Werte wie -00:30:00 bedeuten früher.",
+        "data": {
+          "entity_id": "Licht oder Schalter",
+          "name": "Name des Einzelzeitplans",
+          "window_name": "Name des ersten Zeitfensters",
+          "enabled": "Zeitplan aktiviert",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (optional, HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (optional, HH:MM:SS)"
+        },
+        "data_description": {
+          "on_time": "Erforderlich bei „Feste Uhrzeit“; bei Sonnenereignissen nicht verwendet.",
+          "on_offset": "Optional für Sonnenereignisse; leer bedeutet keine Abweichung. Bei fester Uhrzeit nicht verwendet.",
+          "off_time": "Erforderlich bei „Feste Uhrzeit“; bei Sonnenereignissen nicht verwendet.",
+          "off_offset": "Optional für Sonnenereignisse; leer bedeutet keine Abweichung. Bei fester Uhrzeit nicht verwendet."
+        }
+      },
+      "edit_device": {
+        "title": "Einzelzeitplan zum Bearbeiten auswählen",
+        "data": {
+          "entity_id": "Einzelzeitplan"
+        }
+      },
+      "edit_device_config": {
+        "title": "Einzelzeitplan bearbeiten",
+        "description": "Für „Feste Uhrzeit“ ist eine Uhrzeit erforderlich. Bei Sonnenaufgang und Sonnenuntergang ist die Abweichung optional: Leer bedeutet keine Abweichung, negative Werte wie -00:30:00 bedeuten früher.",
+        "data": {
+          "entity_id": "Gerät",
+          "name": "Name des Einzelzeitplans",
+          "window_name": "Name des ersten Zeitfensters",
+          "enabled": "Zeitplan aktiviert",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (optional, HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (optional, HH:MM:SS)"
+        },
+        "data_description": {
+          "on_time": "Erforderlich bei „Feste Uhrzeit“; bei Sonnenereignissen nicht verwendet.",
+          "on_offset": "Optional für Sonnenereignisse; leer bedeutet keine Abweichung. Bei fester Uhrzeit nicht verwendet.",
+          "off_time": "Erforderlich bei „Feste Uhrzeit“; bei Sonnenereignissen nicht verwendet.",
+          "off_offset": "Optional für Sonnenereignisse; leer bedeutet keine Abweichung. Bei fester Uhrzeit nicht verwendet."
+        }
+      },
+      "manage_windows": {
+        "title": "Zeitfenster verwalten: Zeitplanart auswählen",
+        "menu_options": {
+          "manage_single_windows": "Zeitfenster eines Einzelzeitplans verwalten",
+          "manage_group_windows": "Zeitfenster eines Gruppenzeitplans verwalten"
+        }
+      },
+      "window_actions": {
+        "title": "Zeitfenster verwalten",
+        "menu_options": {
+          "add_window": "Zeitfenster hinzufügen",
+          "select_window_edit": "Zeitfenster bearbeiten",
+          "select_window_remove": "Zeitfenster entfernen"
+        }
+      },
+      "select_window_edit": {
+        "title": "Zeitfenster bearbeiten",
+        "data": {"window_id": "Zeitfenster"}
+      },
+      "select_window_remove": {
+        "title": "Zeitfenster entfernen",
+        "data": {"window_id": "Zeitfenster"}
+      },
+      "add_window": {
+        "title": "Zeitfenster hinzufügen",
+        "description": "Vergib einen Namen und stelle das Ein- und Ausschalten ein.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "edit_window": {
+        "title": "Zeitfenster bearbeiten",
+        "description": "Änderungen an einem Gruppenzeitplan gelten für alle Gruppenmitglieder.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "add_group_room": {
+        "title": "Raum für Gruppenzeitplan auswählen",
+        "description": "Danach kannst du die Lichter und Schalter dieses Raums einzeln auswählen.",
+        "data": {
+          "area_id": "Raum"
+        }
+      },
+      "use_template": {
+        "title": "Vorlage auswählen",
+        "description": "Die Zeiten können vor dem Speichern angepasst werden.",
+        "data": {"template_id": "Zeitplanvorlage"}
+      },
+      "template_target": {
+        "title": "Vorlage verwenden",
+        "data": {"target": "Zeitplan anlegen für"}
+      },
+      "save_template": {
+        "title": "Vorlage speichern: Zeitplanart auswählen",
+        "menu_options": {
+          "save_single_template": "Einzelzeitplan als Vorlage speichern",
+          "save_group_template": "Gruppenzeitplan als Vorlage speichern"
+        }
+      },
+      "template_name": {
+        "title": "Vorlage benennen",
+        "data": {"name": "Name der Vorlage"}
+      },
+      "remove_template": {
+        "title": "Eigene Vorlage löschen",
+        "data": {"template_id": "Vorlage"}
+      },
+      "add_group": {
+        "title": "Gruppenzeitplan erstellen",
+        "description": "Richte das erste Zeitfenster ein. Weitere Zeitfenster kannst du vor dem Speichern hinzufügen.",
+        "data": {
+          "entity_ids": "Geräte",
+          "name": "Gruppenname",
+          "window_name": "Name des ersten Zeitfensters",
+          "enabled": "Zeitplan aktiviert",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "single_draft_actions": {
+        "title": "Einzelzeitplan erstellen: Zeitfenster",
+        "description": "Eingerichtete Zeitfenster: {windows}. Füge ein weiteres hinzu oder speichere den Einzelzeitplan.",
+        "menu_options": {
+          "add_single_window": "Weiteres Zeitfenster hinzufügen",
+          "save_single": "Einzelzeitplan speichern"
+        }
+      },
+      "add_single_window": {
+        "title": "Einzelzeitplan erstellen: Zeitfenster hinzufügen",
+        "description": "Vergib einen Namen und stelle das Ein- und Ausschalten ein.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "group_draft_actions": {
+        "title": "Gruppenzeitplan erstellen: Zeitfenster",
+        "description": "Eingerichtete Zeitfenster: {windows}. Füge ein weiteres hinzu oder speichere die Gruppe.",
+        "menu_options": {
+          "add_group_window": "Weiteres Zeitfenster hinzufügen",
+          "save_group": "Gruppenzeitplan speichern"
+        }
+      },
+      "add_group_window": {
+        "title": "Gruppenzeitplan erstellen: Zeitfenster hinzufügen",
+        "description": "Vergib einen Namen und stelle das Ein- und Ausschalten ein.",
+        "data": {
+          "name": "Name des Zeitfensters",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "edit_group": {
+        "title": "Gruppenzeitplan auswählen",
+        "data": {"group_id": "Gruppe"}
+      },
+      "edit_group_config": {
+        "title": "Gruppenzeitplan bearbeiten",
+        "description": "Änderungen gelten für alle Geräte in dieser Gruppe.",
+        "data": {
+          "name": "Gruppenname",
+          "window_name": "Name des ersten Zeitfensters",
+          "enabled": "Zeitplan aktiviert",
+          "on_type": "Einschalt-Auslöser",
+          "on_time": "Einschaltzeit",
+          "on_offset": "Einschalt-Abweichung (HH:MM:SS)",
+          "off_type": "Ausschalt-Auslöser",
+          "off_time": "Ausschaltzeit",
+          "off_offset": "Ausschalt-Abweichung (HH:MM:SS)"
+        }
+      },
+      "detach_group_device": {
+        "title": "Gruppenzeitplan zum Herauslösen auswählen",
+        "data": {
+          "group_id": "Gruppe"
+        }
+      },
+      "detach_group_member": {
+        "title": "Gerät aus Gruppenzeitplan herauslösen",
+        "description": "Das Gerät erhält einen eigenständigen Einzelzeitplan mit allen Zeitfenstern.",
+        "data": {
+          "entity_id": "Gerät"
+        }
+      },
+      "remove_group": {
+        "title": "Gruppenzeitplan entfernen",
+        "description": "Damit wird der gemeinsame Zeitplan für alle Gruppenmitglieder gelöscht.",
+        "data": {"group_id": "Gruppe"}
+      },
+      "edit_group_member_name": {
+        "title": "Gruppe zum Benennen ihrer Geräte auswählen",
+        "data": {"group_id": "Gruppe"}
+      },
+      "select_group_member_name": {
+        "title": "Gerät in der Gruppe auswählen",
+        "data": {"schedule_id": "Gerät"}
+      },
+      "set_group_member_display_name": {
+        "title": "Namen des Geräteschalters festlegen",
+        "description": "Lasse den Namen leer, um den Home-Assistant-Gerätenamen zu verwenden.",
+        "data": {"display_name": "Anzeigename"}
+      },
+      "confirm_sun_overlap": {
+        "title": "Mögliche Zeitplanüberschneidung",
+        "description": "Bei {entities} können sich die Einschaltzeiträume wegen Sonnenzeiten abhängig vom Datum überschneiden. Nur fortfahren, wenn du das akzeptierst.",
+        "data": {"confirm": "Trotz möglicher Überschneidung speichern"}
+      },
+      "conflict": {
+        "title": "Zeitplanüberschneidung",
+        "description": "Für {entities} überschneiden sich die Einschaltzeiträume. Bitte Zeitplan ändern."
+      },
+      "remove_device": {
+        "title": "Einzelzeitplan entfernen",
+        "data": {
+          "entity_id": "Einzelzeitplan"
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Für diese Entität ist bereits ein Zeitplan eingerichtet.",
+      "invalid_offset": "Bitte eine gültige Zeitabweichung im Format HH:MM:SS eingeben; negative Werte sind erlaubt.",
+      "time_required": "Für den Auslöser „Feste Uhrzeit“ ist eine Uhrzeit erforderlich.",
+      "entities_required": "Bitte mindestens ein Gerät auswählen.",
+      "schedule_overlap": "Dieser Zeitplan überschneidet sich mit einem vorhandenen Zeitplan.",
+      "entities_not_in_area": "Bitte nur Geräte aus dem ausgewählten Raum auswählen.",
+      "name_required": "Bitte einen Namen eingeben.",
+      "window_name_duplicate": "Dieser Zeitfenstername wird bereits verwendet."
+    },
+    "abort": {
+      "no_devices": "Es sind noch keine Geräte eingerichtet.",
+      "device_not_found": "Das ausgewählte Gerät ist nicht mehr vorhanden.",
+      "no_groups": "Es gibt noch keine Gruppenzeitpläne.",
+      "group_not_found": "Die ausgewählte Gruppe ist nicht mehr vorhanden.",
+      "conflict_not_confirmed": "Der Zeitplan wurde nicht gespeichert.",
+      "no_area_devices": "In diesem Raum sind keine aktivierten Lichter oder Schalter registriert.",
+      "no_templates": "Es gibt noch keine eigenen Vorlagen.",
+      "template_not_found": "Die ausgewählte Vorlage ist nicht mehr vorhanden.",
+      "invalid_template_target": "Die ausgewählte Verwendung ist ungültig.",
+      "only_one_window": "Ein Zeitplan muss mindestens ein Zeitfenster behalten.",
+      "window_not_found": "Das Zeitfenster ist nicht mehr vorhanden."
+    }
+  },
+  "selector": {
+    "template_target": {
+      "options": {
+        "device": "Einzelzeitplan für ein Gerät",
+        "group": "Gruppenzeitplan für mehrere Geräte",
+        "room": "Gruppenzeitplan für Geräte aus einem Raum"
+      }
+    },
+    "trigger_type": {
+      "options": {
+        "time": "Feste Uhrzeit",
+        "sunrise": "Sonnenaufgang",
+        "sunset": "Sonnenuntergang"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_event": {
+        "name": "Nächste Aktion"
+      },
+      "active_devices": {
+        "name": "Aktive Geräte"
+      },
+      "last_action": {
+        "name": "Letzte Aktion"
+      },
+      "schedule_preview": {
+        "name": "Zeitplanvorschau"
+      }
+    },
+    "switch": {
+      "christmas_mode": {
+        "name": "Weihnachtsmodus"
+      },
+      "schedule": {
+        "name": "Zeitplan für {name}"
+      },
+      "single_schedule": {
+        "name": "Einzelzeitplan für {name}"
+      },
+      "group_schedule": {
+        "name": "Gruppenzeitplan für {name}"
+      },
+      "group_member_schedule": {
+        "name": "Zeitplan für {name}"
+      }
+    },
+    "select": {
+      "preview_period": {
+        "name": "Vorschauzeitraum",
+        "state": {
+          "next": "Nächste Aktionen",
+          "week": "Nächste sieben Tage"
+        }
+      }
+    }
+  }
+}
