@@ -43,6 +43,8 @@ Kopiere ihren Inhalt in ein Lovelace-Dashboard. Die Karte verwendet
 **Auto-Entities**, das separat über HACS im Bereich **Frontend** installiert
 werden muss.
 
+![Screenshot der Lovelace-Karte von Simple Christmas Scheduler](docs/images/lovelace_screenshots.png)
+
 Weitere Anforderungen und Hinweise stehen in
 [REQUIREMENTS.de.md](REQUIREMENTS.de.md); Änderungen je Version in
 [CHANGELOG.de.md](CHANGELOG.de.md).

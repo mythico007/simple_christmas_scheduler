@@ -52,6 +52,8 @@ An optional Lovelace card is available at
 Copy its contents into an existing dashboard. The card requires the
 **Auto-Entities** Lovelace card, available through HACS under **Frontend**.
 
+![Screenshot of the Simple Christmas Scheduler Lovelace card](docs/images/lovelace_screenshots.png)
+
 See [requirements](REQUIREMENTS.md) and the [changelog](CHANGELOG.md) for
 additional details. German documentation is available in
 [README.de.md](README.de.md), [REQUIREMENTS.de.md](REQUIREMENTS.de.md), and
