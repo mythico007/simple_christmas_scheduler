@@ -1,0 +1,56 @@
+name: Publish HACS release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - custom_components/simple_christmas_scheduler/manifest.json
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Publish manifest version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python -c 'import json; print(json.load(open("custom_components/simple_christmas_scheduler/manifest.json"))["version"])')"
+
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Release $version already exists."
+            exit 0
+          fi
+
+          export RELEASE_VERSION="$version"
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          version = os.environ["RELEASE_VERSION"]
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"(?ms)^##\s+{re.escape(version)}\s*\n(.*?)(?=^##\s|\Z)",
+              changelog,
+          )
+          if match is None:
+              raise SystemExit(f"No CHANGELOG.md section found for {version}")
+
+          notes = match.group(1).strip() + "\n"
+          Path(os.environ["RUNNER_TEMP"], "release-notes.md").write_text(
+              notes, encoding="utf-8"
+          )
+          PY
+
+          gh release create "$version" \
+            --title "$version" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --target "$GITHUB_SHA" \
+            --latest

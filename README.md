@@ -25,6 +25,13 @@ custom repository:
 5. Go to **Settings → Devices & services → Add integration** and select
    **Simple Christmas Scheduler**.
 
+## Version shown in HACS
+
+HACS uses the latest GitHub release as the installed version. When the
+integration version is updated in `manifest.json`, the release workflow
+publishes a matching GitHub release from the corresponding `CHANGELOG.md`
+section.
+
 ## Migrating from version 1.x
 
 Version 2.0 changes the integration domain to `simple_christmas_scheduler`.
